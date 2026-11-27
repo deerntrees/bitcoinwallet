@@ -1,0 +1,46 @@
+{
+  "name": "bitcoinwallet",
+  "version": "0.1.0",
+  "description": "Open-source, Bitcoin-only desktop wallet. Keys stay on your machine; nodes are replaceable.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:tauri": "tauri dev",
+    "build": "tsc --noEmit && vite build",
+    "build:tauri": "tauri build",
+    "build:pages": "vite build --config vite.pages.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "regtest:up": "bash scripts/regtest.sh up",
+    "regtest:mine": "bash scripts/regtest.sh mine",
+    "regtest:down": "bash scripts/regtest.sh down"
+  },
+  "dependencies": {
+    "@noble/ciphers": "~2.4.0",
+    "@noble/hashes": "~2.4.0",
+    "@scure/bip32": "~2.4.0",
+    "@scure/bip39": "~2.4.0",
+    "@tauri-apps/api": "~2.12.5",
+    "bitcoinjs-lib": "~7.0.5",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.6",
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

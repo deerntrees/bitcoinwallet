@@ -1,0 +1,29 @@
+[package]
+name = "bitcoinwallet"
+version = "0.1.0"
+description = "Open-source, Bitcoin-only desktop wallet (UI shell + transports)"
+license = "MIT"
+edition = "2021"
+rust-version = "1.77"
+
+# Keep the Rust side deliberately small: it is a shell (windows, IPC, sockets).
+# All Bitcoin logic lives in the TypeScript core so it stays unit-testable and
+# reviewable in one language. See docs/ARCHITECTURE.md.
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Uncomment when wiring the Electrum TCP transport (src/electrum.rs notes):
+# tokio = { version = "1", features = ["full"] }
+# tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
